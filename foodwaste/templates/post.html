@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Post Extra Food</h2>
+<form method="post">
+  {% csrf_token %}
+  Food: <input name="food_name"><br>
+  Qty: <input name="quantity"><br>
+  Desc: <textarea name="description"></textarea><br>
+  Available Until: <input type="datetime-local" name="available_until"><br>
+
+  <input type="hidden" name="lat" id="lat">
+  <input type="hidden" name="lng" id="lng">
+
+  <button>Submit</button>
+</form>
+
+<script>
+navigator.geolocation.getCurrentPosition(pos=>{
+ document.getElementById('lat').value = pos.coords.latitude;
+ document.getElementById('lng').value = pos.coords.longitude;
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Available Food</h2>
+{% for f in foods %}
+<div style="border:1px solid black; padding:10px; margin:10px">
+  <b>{{f.food_name}}</b><br>
+  Qty: {{f.quantity}}<br>
+  {{f.description}}<br>
+  <a href="/claim/{{f.id}}/">Claim</a>
+</div>
+{% endfor %}
+</body>
+</html>
